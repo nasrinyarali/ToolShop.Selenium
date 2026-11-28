@@ -8,6 +8,7 @@ namespace ToolShop.Selenium.tests;
 public class HomePageTests
 {
 	private ChromeDriver? _driver ;
+
 	private HomePage _homepage = null!;
 
 	[SetUp]
