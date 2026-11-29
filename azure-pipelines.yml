@@ -1,0 +1,35 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+ - master
+
+pool:
+ vmImage: windows-latest
+
+steps:
+ - task: UseDotNet@2
+   displayName: Install .NET 10 SDK
+   inputs:
+     packageType: sdk
+     version: '10.0.x'
+
+ - powershell: >
+     dotnet test "ToolShop.Selenium.tests/ToolShop.Selenium.tests.csproj"
+     --configuration Release
+     --logger trx
+     --results-directory "$(Agent.TempDirectory)/ToolShopTestResults"
+   displayName: Run Selenium tests
+   env:
+     HEADLESS: 'true'
+
+ - task: PublishTestResults@2
+   displayName: Publish test results
+   condition: succeededOrFailed()
+   inputs:
+     testResultsFormat: VSTest
+     testResultsFiles: '*.trx'
+     searchFolder: '$(Agent.TempDirectory)/ToolShopTestResults'
+
