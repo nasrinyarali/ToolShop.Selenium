@@ -3,7 +3,7 @@ using NUnit.Framework;
 using ToolShop.Selenium.tests.Pages;
 using OpenQA.Selenium.Chrome;
 
-namespace ToolShop.Selenium.tests;
+namespace ToolShop.Selenium.tests.Tests.UI;
 
 public class HomePageTests
 {
@@ -38,7 +38,6 @@ public class HomePageTests
 	[Test]
 	public void SearchForHammer_ShowsMatchingProducts()
 	{
-
         _homepage.OpenAppUrl();
         _homepage.searchTools("Hammer");
 		string[] resultTexts = _homepage.GetSearchResult();
