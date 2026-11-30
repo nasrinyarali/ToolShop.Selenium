@@ -33,3 +33,8 @@ steps:
      testResultsFiles: '*.trx'
      searchFolder: '$(Agent.TempDirectory)/ToolShopTestResults'
 
+ - task: PublishBuildArtifacts@1
+   displayName: 'Publish compiled tests'
+   inputs:
+     PathtoPublish: 'ToolShop.Selenium.tests/bin/Release'
+     ArtifactName: 'ToolShopTests'
