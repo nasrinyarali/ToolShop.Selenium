@@ -19,6 +19,7 @@ namespace ToolShop.Selenium.tests.Pages
         //private static readonly By signInlink = By.LinkText("Sign in"); 
         private static readonly By signInlink = By.CssSelector("[data-test='nav-sign-in']");
 
+        private static readonly By productName = By.CssSelector("[data-test='product-name']");
 
 
         public HomePage(IWebDriver driver)
@@ -77,6 +78,20 @@ namespace ToolShop.Selenium.tests.Pages
             })!;
             link.Click();
         } 
+
+            public string[] GetProductName()
+        {
+            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+
+            var elements = wait.Until(driver =>
+            {
+                var matches = driver.FindElements(productName);
+                return matches.Count > 0 ? matches : null;
+            });
+
+            return elements.Select(element => element.Text.Trim()).ToArray();
+        }
     }
+    
 
 }

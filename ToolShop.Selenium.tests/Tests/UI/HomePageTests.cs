@@ -2,6 +2,12 @@
 using NUnit.Framework;
 using ToolShop.Selenium.tests.Pages;
 using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Support.UI;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Text;
+using System.Text.Json;
+using System.Net.Http;
 
 namespace ToolShop.Selenium.tests.Tests.UI;
 
@@ -59,4 +65,27 @@ public class HomePageTests
 		_homepage.OpenAppUrl();
 		_homepage.ClickSignIn();
 	}
+
+	[Test]
+	public async Task HomePage_ProductNamesMatchApi()
+	{
+		_homepage.OpenAppUrl();
+		string[] uiProductNames = _homepage.GetProductName();
+		Assert.That(uiProductNames, Is.Not.Empty, "UI product names should not be empty.");
+
+		using var client = new HttpClient();
+		using var request = new HttpRequestMessage(HttpMethod.Query, "https://api.practicesoftwaretesting.com/products");
+
+        //// Use the same filters as the homepage so both lists represent the same page.
+        string payload = """{"page": "1", "between": "price,1,100", "is_rental": "false" }""";
+		request.Content = new StringContent(payload, Encoding.UTF8, "application/json");
+		using var response = await client.SendAsync(request);
+
+		response.EnsureSuccessStatusCode();
+		string body = await response.Content.ReadAsStringAsync();
+		using var json = JsonDocument.Parse(body);
+		var apiProductNames = json.RootElement.GetProperty("data").EnumerateArray().Select(x => x.GetProperty("name").GetString()).ToArray();
+
+        Assert.That(uiProductNames, Is.EqualTo(apiProductNames), "Product names from UI and API should match.");
+    }
 }
