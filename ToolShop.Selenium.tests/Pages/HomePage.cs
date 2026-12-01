@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using OpenQA.Selenium;
-using ToolShop.Selenium.tests.Config;
+﻿using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using ToolShop.Selenium.tests.Config;
+using ToolShop.Selenium.tests.Utilities;
 
 namespace ToolShop.Selenium.tests.Pages
 {
@@ -40,7 +41,7 @@ namespace ToolShop.Selenium.tests.Pages
 
         public void searchTools(string toolsName)
         {
-            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            var wait = WaitHelper.Create(_driver);
             var input = wait.Until(driver => driver.FindElement(searchInput));
             input.Clear();
             input.SendKeys(toolsName);
@@ -49,7 +50,7 @@ namespace ToolShop.Selenium.tests.Pages
 
         public string[] GetSearchResult(string expectedSearchItem)
         {
-            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            var wait = WaitHelper.Create(_driver);
             wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
 
             return wait.Until(driver =>
@@ -66,7 +67,7 @@ namespace ToolShop.Selenium.tests.Pages
 
         public string ReadSearchResultMessage()
         {
-            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            var wait = WaitHelper.Create(_driver);
             var message = _driver.FindElements(searchResultCount);
             return message.Count == 0 ? string.Empty : message[0].Text.Trim();
         }
@@ -74,7 +75,7 @@ namespace ToolShop.Selenium.tests.Pages
 
         public void ClickSignIn()
         {
-            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            var wait = WaitHelper.Create(_driver);
             var link = wait.Until(driver =>
             {
                 var element = driver.FindElement(signInlink);
@@ -85,8 +86,7 @@ namespace ToolShop.Selenium.tests.Pages
 
         public string[] GetProductName()
         {
-            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
-
+            var wait = WaitHelper.Create(_driver);
             var elements = wait.Until(driver =>
             {
                 var matches = driver.FindElements(productName);
@@ -98,14 +98,13 @@ namespace ToolShop.Selenium.tests.Pages
 
     public void openProductDetails(string name)
         {
-            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            var wait = WaitHelper.Create(_driver);
             var productLink = wait.Until(driver =>
             {
                 return driver.FindElements(productName).FirstOrDefault(element => element.Displayed && element.Text.Trim() == name);
             });
                 productLink!.Click();
         }
-
     }
 }
 

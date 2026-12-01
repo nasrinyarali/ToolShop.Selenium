@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using ToolShop.Selenium.tests.Utilities;
 
 namespace ToolShop.Selenium.tests.Pages
 {
@@ -17,7 +18,7 @@ namespace ToolShop.Selenium.tests.Pages
 
         public string GetProductTitle()
         {
-            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            var wait = WaitHelper.Create(_driver);
             return wait.Until(driver =>
             {
                 var titleElement = driver.FindElement(productTitle);
