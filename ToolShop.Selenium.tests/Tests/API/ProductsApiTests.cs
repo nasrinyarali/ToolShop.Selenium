@@ -20,8 +20,8 @@ namespace ToolShop.Selenium.tests.Tests.API
         [Test]
         public async Task Getproducts_ReturnsOkAndNonEmpltyList()
         {
-            string apiUrl = $"{TestSettings.ApiUrl.TrimEnd('/')}/products";
-            using var response = await Client.GetAsync(apiUrl);
+            string productsApiUrl = $"{TestSettings.ApiUrl.TrimEnd('/')}/products";
+            using var response = await Client.GetAsync(productsApiUrl);
 
             //Check the status
             Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK), "GEt/products should return HTTP 200.");

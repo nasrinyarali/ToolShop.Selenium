@@ -1,13 +1,9 @@
 ﻿
-using NUnit.Framework;
 using ToolShop.Selenium.tests.Pages;
 using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Support.UI;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Text;
 using System.Text.Json;
-using System.Net.Http;
+using ToolShop.Selenium.tests.Config;
 
 namespace ToolShop.Selenium.tests.Tests.UI;
 
@@ -75,7 +71,8 @@ public class HomePageTests
 		Assert.That(uiProductNames, Is.Not.Empty, "UI product names should not be empty.");
 
 		using var client = new HttpClient();
-		using var request = new HttpRequestMessage(HttpMethod.Query, "https://api.practicesoftwaretesting.com/products");
+		string productsApiUrl = $"{TestSettings.ApiUrl.TrimEnd('/')}/products";
+		using var request = new HttpRequestMessage(HttpMethod.Query, productsApiUrl);
 
         //// Use the same filters as the homepage so both lists represent the same page.
         string payload = """{"page": "1", "between": "price,1,100", "is_rental": "false" }""";
