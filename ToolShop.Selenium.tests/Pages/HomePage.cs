@@ -41,24 +41,59 @@ namespace ToolShop.Selenium.tests.Pages
         public void searchTools(string toolsName)
         {
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
-            var input = wait.Until(driver => driver.FindElement(searchInput));
-            input.Clear();
-            input.SendKeys(toolsName);
-            _driver.FindElement(searchButton).Click();
+            wait.Until(driver =>
+            {
+                try
+                {
+                    var input = driver.FindElement(searchInput);
+                    if (!input.Displayed || !input.Enabled)
+                        return false;
+
+                    input.Clear();
+                    input.SendKeys(toolsName);
+                    return true;
+                }
+                catch (StaleElementReferenceException)
+                {
+                    return false;
+                }
+            });
+
+            wait.Until(driver =>
+            {
+                try
+                {
+                    var button = driver.FindElement(searchButton);
+                    if (!button.Displayed || !button.Enabled)
+                        return false;
+
+                    button.Click();
+                    return true;
+                }
+                catch (StaleElementReferenceException)
+                {
+                    return false;
+                }
+            });
         }
 
         public string[] GetSearchResult(string expectedSearchItem)
         {
-            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(30));
             wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
 
             return wait.Until(driver =>
             {
-                var cards = driver.FindElements(searchResultcards);
-                var texts = cards.Select(card => card.Text.Trim()).ToArray();
+                var countElement = driver.FindElements(searchResultCount).FirstOrDefault();
+                if (countElement == null || !countElement.Text.Contains(expectedSearchItem, StringComparison.OrdinalIgnoreCase))
+                    return null;
 
-                return texts.Any(text =>
-                    text.Contains(expectedSearchItem, StringComparison.OrdinalIgnoreCase))
+                var cards = driver.FindElements(searchResultcards);
+                if (cards.Count == 0)
+                    return null;
+
+                var texts = cards.Select(card => card.Text.Trim()).ToArray();
+                return texts.Any(text => text.Contains(expectedSearchItem, StringComparison.OrdinalIgnoreCase))
                     ? texts
                     : null;
             })!;

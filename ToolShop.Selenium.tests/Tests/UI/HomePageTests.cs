@@ -20,11 +20,18 @@ public class HomePageTests
 	[SetUp]
 	public void SetUp()
 	{
-        _driver = new ChromeDriver();
-		_driver.Manage().Window.Maximize();
+		var options = new ChromeOptions();
+		options.AddArgument("--window-size=1920,1080");
+		bool headless = string.Equals(Environment.GetEnvironmentVariable("HEADLESS"), "true", StringComparison.OrdinalIgnoreCase);
+		if (headless)
+			options.AddArgument("--headless=new");
+
+		_driver = new ChromeDriver(options);
+		if (!headless)
+			_driver.Manage().Window.Maximize();
 		_homepage = new HomePage(_driver);
 
-    }
+	}
 
 	[TearDown]
 	public void TearDown()
