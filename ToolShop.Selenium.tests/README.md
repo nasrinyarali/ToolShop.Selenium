@@ -1,45 +1,68 @@
-# ToolShop Test Automation
+# ToolShop Selenium Test Automation
 
-A C# test automation project for the [ToolShop demo application] (https://practicesoftwaretesting.com/). It uses Selenium WebDriver for browser tests, NUnit for test cases and assertions, and `HttpClient` for REST API checks. Azure Pipelines runs the suite and publishes the results, and Azure Test Plans links regression scenarios to their automated tests.
+A C# test automation project for the [ToolShop demo application](https://practicesoftwaretesting.com/). It uses Selenium WebDriver for browser automation, NUnit for test execution and assertions, and `HttpClient` for API checks. Azure Pipelines runs the suite and publishes the results.
 
-## Test coverage
+## Test Coverage
 
 | Area | What the tests verify |
 | --- | --- |
-| Home page | The home page title contains ToolShop, and the sign-in link opens the sign-in page. |
-| Product search | Searching for `Hammer` or `Pliers` returns at least one matching product. A separate test checks the message for a search with no results. |
-| Shopping cart | Adding a product from its details page puts the expected product in the cart. |
+| Homepage | The page title contains `Toolshop`. |
+| Sign-in navigation | The sign-in link opens the sign-in page. |
+| Product search | Each search for `Hammer` or `Pliers` returns at least one matching product. A separate test verifies the message for a search with no results. |
+| Shopping cart | A product added from its details page appears in the cart. |
 | Products API | `GET /products` returns HTTP 200 and a non-empty product list. |
-| UI and API consistency | Product names displayed in the UI are compared with product names returned by the API. |
+| UI and API comparison | Product names, count, and order on the homepage match the API response for the same page and filters. |
 
-## Test design
+## Project Structure
 
-- **Page Object Model:** Page objects handle interactions with the browser. Test classes define the scenarios and assertions.
-- **Parameterized search:** NUnit's `[TestCase("Hammer")]` and `[TestCase("Pliers")]` run the same search method with two inputs. Each input has its own result, making it easy to see which search failed.
-- **Explicit waits:** `WaitHelper` creates Selenium waits with a shared timeout. Each page object specifies the condition it needs before continuing.
-- **Failure screenshots:** If the shopping cart test fails, `ScreenshotHelper` saves a browser screenshot in the `Screenshots` folder under the test working directory. The test attaches the image before closing the browser, so it can be reviewed with the failure in Azure DevOps.
+| Path | Purpose |
+| --- | --- |
+| `ToolShop.Selenium.tests/Pages/` | Page objects that contain element locators and browser interactions. |
+| `ToolShop.Selenium.tests/Tests/UI/` | Selenium browser tests, including the homepage UI and API comparison. |
+| `ToolShop.Selenium.tests/Tests/API/` | API tests that run without opening a browser. |
+| `ToolShop.Selenium.tests/Config/` | Shared test settings, including base URLs and the explicit wait timeout. |
+| `ToolShop.Selenium.tests/Utilities/` | Shared helpers for explicit waits and failure screenshots. |
+| `ToolShop.Selenium.tests/TestData/` | Reserved for future file-based test data. Current search inputs are defined in NUnit test cases. |
+| `azure-pipelines.yml` | Azure Pipelines configuration for building the project and running the tests. |
 
-## Run locally
+## Test Design
 
-Install Google Chrome and the .NET SDK required by the test project. From the folder containing the test project's `.csproj` file, run:
+- **Page Object Model:** Page objects handle browser interactions. Test methods define the scenarios and assertions.
+- **Parameterized tests:** `[TestCase("Hammer")]` and `[TestCase("Pliers")]` run the same search test with different inputs. NUnit reports each input as a separate result.
+- **Explicit waits:** `WaitHelper` uses the shared timeout in `TestSettings.cs`. Each page object specifies what to wait for, such as product titles appearing before the test reads them.
+
+## Run Locally
+
+**Prerequisites:** .NET 10 SDK and Google Chrome.
+
+From the repository root, run in PowerShell:
 
 ```powershell
 dotnet test
 ```
 
-`TestSettings.cs` uses the public ToolShop UI and API URLs by default. To run against different URLs, set `TOOLSHOP_BASE_URL` and `TOOLSHOP_API_URL` in the same PowerShell session before running the tests. The test code stays the same.
+You can also open `ToolShop.Selenium.slnx` in Visual Studio and select **Run All** in Test Explorer.
 
-## GitHub and Azure DevOps
+`Config/TestSettings.cs` uses the public ToolShop URLs by default. To target different endpoints, set `TOOLSHOP_BASE_URL` for the browser and `TOOLSHOP_API_URL` for API requests. Set both in the same PowerShell session before running the tests. The example below explicitly sets the public demo URLs; replace them with your target URLs as needed.
 
-1. **Git and GitHub:** Git tracks changes, and GitHub hosts the source code.
-2. **Azure Pipelines:** The pipeline builds the project from the GitHub repository, runs the NUnit suite, and publishes individual test results in Azure DevOps.
-3. **Azure Test Plans:** The `ToolShop_Regression` suite tracks regression scenarios and associates them with their automated tests. For example, **Add Product to Cart** is linked to `AddProductToCartTest`.
+```powershell
+$env:TOOLSHOP_BASE_URL = "https://practicesoftwaretesting.com/"
+$env:TOOLSHOP_API_URL = "https://api.practicesoftwaretesting.com/"
+dotnet test
+```
 
-## Debugging a CI failure
+## Azure DevOps
 
-The add-to-cart test failed in CI with `ElementClickInterceptedException`. The failure screenshot showed that the success notification was still visible near the cart link, giving me a clue about what might have blocked the click. I used an explicit wait to retry the click when it was intercepted, then reran the suite to verify the fix.
+- **Azure Pipelines** builds the project from GitHub, runs the NUnit suite, and publishes the results in the **Tests** tab of the pipeline run.
+- **Azure Test Plans** tracks regression scenarios in the `ToolShop_Regression` suite and links them to automated tests. For example, **Add Product to Cart** is associated with `AddProductToCartTest`.
 
-## Development workflow
+## Failure Screenshots
 
-I used GitHub Copilot Chat in Visual Studio to investigate test failures and explore changes to the Selenium test code. I checked proposed changes against local and pipeline test results.
+If the add-to-cart test fails, its NUnit teardown calls `ScreenshotHelper` before closing the browser. The helper saves a timestamped image in the `Screenshots` folder under the test working directory. The teardown attaches the image to the test result so it can be reviewed in Azure DevOps.
+
+In one CI run, Selenium reported an intercepted click on the cart link. The screenshot showed a success notification still visible near the link, which suggested it might have blocked the click. I used an explicit wait to retry the intercepted click and reran the suite to check the fix.
+
+## Development Workflow
+
+I used Git for version control and GitHub to host the source. I used GitHub Copilot Chat in Visual Studio to investigate test failures and explore changes, then checked the proposed changes by running the tests.
 
