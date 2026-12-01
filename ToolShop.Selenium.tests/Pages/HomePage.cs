@@ -56,17 +56,17 @@ namespace ToolShop.Selenium.tests.Pages
                 return elements.Count > 0 ? elements : null;
 
             })!;
-          return cards.Select(card => card.Text).ToArray();
+            return cards.Select(card => card.Text).ToArray();
 
         }
 
         public string ReadSearchResultMessage()
         {
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
-                var message = _driver.FindElements(searchResultCount);
-                return message.Count== 0 ? string.Empty : message[0].Text.Trim();
+            var message = _driver.FindElements(searchResultCount);
+            return message.Count == 0 ? string.Empty : message[0].Text.Trim();
         }
-        
+
 
         public void ClickSignIn()
         {
@@ -77,9 +77,9 @@ namespace ToolShop.Selenium.tests.Pages
                 return element.Displayed && element.Enabled ? element : null;
             })!;
             link.Click();
-        } 
+        }
 
-            public string[] GetProductName()
+        public string[] GetProductName()
         {
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
 
@@ -91,7 +91,18 @@ namespace ToolShop.Selenium.tests.Pages
 
             return elements.Select(element => element.Text.Trim()).ToArray();
         }
-    }
-    
 
+    public void openProductDetails(string name)
+        {
+            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            var productLink = wait.Until(driver =>
+            {
+                return driver.FindElements(productName).FirstOrDefault(element => element.Displayed && element.Text.Trim() == name);
+            });
+                productLink!.Click();
+        }
+
+    }
 }
+
+
