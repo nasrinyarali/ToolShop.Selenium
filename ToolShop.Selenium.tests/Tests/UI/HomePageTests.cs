@@ -70,7 +70,7 @@ public class HomePageTests
 	public async Task HomePage_ProductNamesMatchApi()
 	{
 		_homepage.OpenAppUrl();
-		string[] uiProductNames = _homepage.GetProductName();
+		string[] uiProductNames  = _homepage.GetProductName();
 		Assert.That(uiProductNames, Is.Not.Empty, "UI product names should not be empty.");
 
 		using var client = new HttpClient();
