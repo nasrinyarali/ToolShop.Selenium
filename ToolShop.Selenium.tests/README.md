@@ -1,6 +1,6 @@
 # ToolShop Test Automation
 
-A C# test automation project for the [ToolShop demo application](https://practicesoftwaretesting.com/). It uses Selenium WebDriver for browser tests, NUnit for test cases and assertions, and `HttpClient` for REST API checks. Azure Pipelines runs the suite and publishes the results, and Azure Test Plans links regression scenarios to their automated tests.
+A C# test automation project for the [ToolShop demo application] (https://practicesoftwaretesting.com/). It uses Selenium WebDriver for browser tests, NUnit for test cases and assertions, and `HttpClient` for REST API checks. Azure Pipelines runs the suite and publishes the results, and Azure Test Plans links regression scenarios to their automated tests.
 
 ## Test coverage
 
