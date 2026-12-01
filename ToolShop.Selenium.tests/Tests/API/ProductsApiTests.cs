@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using NUnit.Framework;
+using ToolShop.Selenium.tests.Config;
 
 namespace ToolShop.Selenium.tests.Tests.API
 {
@@ -19,7 +20,8 @@ namespace ToolShop.Selenium.tests.Tests.API
         [Test]
         public async Task Getproducts_ReturnsOkAndNonEmpltyList()
         {
-            using var response = await Client.GetAsync("https://api.practicesoftwaretesting.com/products");
+            string apiUrl = $"{TestSettings.ApiUrl.TrimEnd('/')}/products";
+            using var response = await Client.GetAsync(apiUrl);
 
             //Check the status
             Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK), "GEt/products should return HTTP 200.");
