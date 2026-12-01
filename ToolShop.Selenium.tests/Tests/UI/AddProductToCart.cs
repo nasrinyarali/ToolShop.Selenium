@@ -1,5 +1,6 @@
 ﻿using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Support.UI;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -36,7 +37,12 @@ namespace ToolShop.Selenium.tests.Tests.UI
             string actualProductName = ProductPage.GetProductName();
             Assert.That(actualProductName, Is.EqualTo(expectedProductName), "The product name does not match the expected value.");
             ProductPage.AddToCart();
-           
+            ProductPage.openCart();
+            var CartPage = new CartPage(_driver!);
+            string actualCartProductName = CartPage.GetProductTitle();
+            //TestContext.Out.WriteLine($"actualCartProductName is:'{actualCartProductName}'");
+            //TestContext.Out.WriteLine($"expectedProductName is:'{expectedProductName}'");
+            Assert.That(actualCartProductName, Is.EqualTo(expectedProductName), "The product name in the cart does not match the expected value.");
         }
     }
 }
