@@ -41,13 +41,14 @@ public class HomePageTests
 		Assert.That(actualTitle, Does.Contain("Toolshop"));
     }
 
-	[Test]
-	public void SearchForHammer_ShowsMatchingProducts()
+	[TestCase("Hammer")]
+	[TestCase("Pliers")]
+	public void SearchForProduct_ShowsMatchingProducts(string searchItem)
 	{
         _homepage.OpenAppUrl();
-        _homepage.searchTools("Hammer");
+        _homepage.searchTools(searchItem);
 		string[] resultTexts = _homepage.GetSearchResult();
-		Assert.That(resultTexts, Has.Some.Contains("Hammer"));
+		Assert.That(resultTexts, Has.Some.Contains(searchItem));
 	}
 
 	[Test]

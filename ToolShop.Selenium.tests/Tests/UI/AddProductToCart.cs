@@ -1,10 +1,11 @@
-﻿using OpenQA.Selenium;
+﻿using NUnit.Framework;
+using NUnit.Framework.Interfaces;
+using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Support.UI;
 using System;
-using System.Collections.Generic;
-using System.Text;
+using System.IO;
 using ToolShop.Selenium.tests.Pages;
+
 
 namespace ToolShop.Selenium.tests.Tests.UI
 {
@@ -25,8 +26,27 @@ namespace ToolShop.Selenium.tests.Tests.UI
         [TearDown]
         public void TearDown()
         {
-            _driver?.Dispose();
+            try
+            {
+                if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed && _driver is ITakesScreenshot browser)
+                {
+                    string path = Path.Combine(
+                    TestContext.CurrentContext.WorkDirectory, $"CartFail-{DateTime.Now:yyyyMMdd-HHmmss-fff}.png");
+                    browser.GetScreenshot().SaveAsFile(path);
+                    TestContext.AddTestAttachment(path, "Browser at the time of failure");
+                    TestContext.Out.WriteLine($"Screenshot: {path}");
+                }
+            }
+            catch (Exception ex)
+            {
+                TestContext.Out.WriteLine($"Could not capture screenshot: {ex.Message}");
+            }
+            finally
+            {
+                _driver?.Dispose();
+            }
         }
+
         [Test]
         public void AddProductToCartTest()
         {
@@ -40,8 +60,8 @@ namespace ToolShop.Selenium.tests.Tests.UI
             ProductPage.openCart();
             var CartPage = new CartPage(_driver!);
             string actualCartProductName = CartPage.GetProductTitle();
-            //TestContext.Out.WriteLine($"actualCartProductName is:'{actualCartProductName}'");
-            //TestContext.Out.WriteLine($"expectedProductName is:'{expectedProductName}'");
+            TestContext.Out.WriteLine($"actualCartProductName is:'{actualCartProductName}'");
+            TestContext.Out.WriteLine($"expectedProductName is:'{expectedProductName}'");
             Assert.That(actualCartProductName, Is.EqualTo(expectedProductName), "The product name in the cart does not match the expected value.");
         }
     }
