@@ -54,7 +54,7 @@ public class HomePageTests
 	[Test]
 	public void SearchForUnknownProduct_ShowsZeroResult()
 	{
-		const string searchItem = "zzzz-no";
+		const string searchItem = "zzzzz-no";
 		_homepage.OpenAppUrl();
 		_homepage.searchTools(searchItem);
 		Assert.That(()=>_homepage.ReadSearchResultMessage(), Is.EqualTo($"0 products found for '{searchItem}'").After(10_000, 200));
