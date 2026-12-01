@@ -47,7 +47,7 @@ public class HomePageTests
 	{
         _homepage.OpenAppUrl();
         _homepage.searchTools(searchItem);
-		string[] resultTexts = _homepage.GetSearchResult();
+		string[] resultTexts = _homepage.GetSearchResult(searchItem);
 		Assert.That(resultTexts, Has.Some.Contains(searchItem));
 	}
 

@@ -47,16 +47,20 @@ namespace ToolShop.Selenium.tests.Pages
             _driver.FindElement(searchButton).Click();
         }
 
-        public string[] GetSearchResult()
+        public string[] GetSearchResult(string expectedSearchItem)
         {
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
+
             return wait.Until(driver =>
             {
                 var cards = driver.FindElements(searchResultcards);
-                if(cards.Count == 0)
-                    return null;
+                var texts = cards.Select(card => card.Text.Trim()).ToArray();
 
-                return cards.Select(card => card.Text).ToArray();
+                return texts.Any(text =>
+                    text.Contains(expectedSearchItem, StringComparison.OrdinalIgnoreCase))
+                    ? texts
+                    : null;
             })!;
         }
 
