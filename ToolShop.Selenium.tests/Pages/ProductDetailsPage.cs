@@ -33,12 +33,18 @@ namespace ToolShop.Selenium.tests.Pages
         public void openCart()
         {
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
-            var link = wait.Until(driver =>
-            { 
-             var element = driver.FindElement(cartLink);
-             return element.Displayed && element.Enabled ? element : null;
+            wait.IgnoreExceptionTypes(typeof(ElementClickInterceptedException),typeof(StaleElementReferenceException));
+
+            wait.Until(driver =>
+            {
+                var link = driver.FindElement(cartLink);
+
+                if (!link.Displayed || !link.Enabled)
+                    return false;
+
+                link.Click();
+                return true;
             });
-            link.Click();
         }
     }
 }
