@@ -1,10 +1,9 @@
-﻿using NUnit.Framework;
-using NUnit.Framework.Interfaces;
+﻿using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using System;
-using System.IO;
+using System.Runtime.CompilerServices;
 using ToolShop.Selenium.tests.Pages;
+using ToolShop.Selenium.tests.Utilities;
 
 
 namespace ToolShop.Selenium.tests.Tests.UI
@@ -30,11 +29,8 @@ namespace ToolShop.Selenium.tests.Tests.UI
             {
                 if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed && _driver is ITakesScreenshot browser)
                 {
-                    string path = Path.Combine(
-                    TestContext.CurrentContext.WorkDirectory, $"CartFail-{DateTime.Now:yyyyMMdd-HHmmss-fff}.png");
-                    browser.GetScreenshot().SaveAsFile(path);
+                    String path = ScreenshotHelper.save(browser, TestContext.CurrentContext.WorkDirectory);
                     TestContext.AddTestAttachment(path, "Browser at the time of failure");
-                    TestContext.Out.WriteLine($"Screenshot: {path}");
                 }
             }
             catch (Exception ex)
@@ -51,7 +47,7 @@ namespace ToolShop.Selenium.tests.Tests.UI
         public void AddProductToCartTest()
         {
             _homepage.OpenAppUrl();
-            string expectedProductName = "Pliers";
+            string expectedProductName = "Ppliers";
             _homepage.openProductDetails("Pliers");
             var ProductPage = new ProductDetailsPage(_driver!);
             string actualProductName = ProductPage.GetProductName();
