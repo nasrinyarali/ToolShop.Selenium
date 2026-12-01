@@ -47,7 +47,7 @@ namespace ToolShop.Selenium.tests.Tests.UI
         public void AddProductToCartTest()
         {
             _homepage.OpenAppUrl();
-            string expectedProductName = "Ppliers";
+            string expectedProductName = "Pliers";
             _homepage.openProductDetails("Pliers");
             var ProductPage = new ProductDetailsPage(_driver!);
             string actualProductName = ProductPage.GetProductName();

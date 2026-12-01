@@ -69,9 +69,7 @@ public class HomePageTests
 		_homepage.OpenAppUrl();
 		string[] uiProductNames  = _homepage.GetProductName();
 		Assert.That(uiProductNames, Is.Not.Empty, "UI product names should not be empty.");
-		TestContext.Out.WriteLine(Environment.GetEnvironmentVariable("TOOLSHOP_API_URL"));
-        TestContext.Out.WriteLine(Environment.GetEnvironmentVariable("TOOLSHOP_BASE_URL"));
-
+		
         using var client = new HttpClient();
 		string productsApiUrl = $"{TestSettings.ApiUrl.TrimEnd('/')}/products";
 		using var request = new HttpRequestMessage(HttpMethod.Query, productsApiUrl);
