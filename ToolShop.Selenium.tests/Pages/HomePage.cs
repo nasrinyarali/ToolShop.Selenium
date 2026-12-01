@@ -50,14 +50,14 @@ namespace ToolShop.Selenium.tests.Pages
         public string[] GetSearchResult()
         {
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
-            var cards = wait.Until(driver =>
+            return wait.Until(driver =>
             {
-                var elements = driver.FindElements(searchResultcards);
-                return elements.Count > 0 ? elements : null;
+                var cards = driver.FindElements(searchResultcards);
+                if(cards.Count == 0)
+                    return null;
 
+                return cards.Select(card => card.Text).ToArray();
             })!;
-            return cards.Select(card => card.Text).ToArray();
-
         }
 
         public string ReadSearchResultMessage()
