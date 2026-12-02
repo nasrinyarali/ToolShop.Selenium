@@ -28,6 +28,7 @@ The comparison test uses `WebDriverWait` to wait for product titles to appear be
 
 ## Run Locally
 
+
 **Prerequisites:** .NET 10 SDK and Google Chrome.
 
 From the repository root, run:

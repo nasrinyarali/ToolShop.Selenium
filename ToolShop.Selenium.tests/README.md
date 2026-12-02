@@ -65,4 +65,3 @@ In one CI run, Selenium reported an intercepted click on the cart link. The scre
 ## Development Workflow
 
 I used Git for version control and GitHub to host the source. I used GitHub Copilot Chat in Visual Studio to investigate test failures and explore changes, then checked the proposed changes by running the tests.
-
