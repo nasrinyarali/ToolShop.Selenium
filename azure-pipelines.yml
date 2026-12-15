@@ -24,7 +24,7 @@ steps:
    displayName: Run Selenium tests
    env:
      HEADLESS: 'true'
-     BROWSER: 'chrome'
+     
 
  - task: PublishTestResults@2
    displayName: Publish test results
