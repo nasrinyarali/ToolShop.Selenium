@@ -48,10 +48,17 @@ namespace ToolShop.Selenium.tests.Tests.UI;
             string actualPasswordError = _loginPage.ReadPasswordError();
             Assert.That(actualPasswordError, Is.EqualTo("Password is required"));
         }
-        if (expectedLoginSuccess == true)
+        if (expectedLoginSuccess)
         {
-            Assert.That(()=> driver.Title, Does.StartWith("Overview").After(10_000,200));
-        }
+            // Assert.That(()=> driver.Title, Does.StartWith("Overview").After(10_000,200));
+                if (driver.Title.Contains("Just a moment"))
+                {
+                    Assert.Inconclusive("Blocked by Cloudflare verification.");
+                }
+
+                Assert.That(() => driver.Title,
+                Does.StartWith("Overview").After(10_000, 200));
+         }
         if (!string.IsNullOrEmpty(email) && !string.IsNullOrEmpty(password) && expectedLoginSuccess == false)
         {
             string actualEmailAndPasswordError = _loginPage.ReadEmailAndPasswordError();
