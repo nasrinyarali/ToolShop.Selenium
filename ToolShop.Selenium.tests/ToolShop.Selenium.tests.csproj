@@ -20,8 +20,4 @@
   <ItemGroup>
     <Using Include="NUnit.Framework" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="TestData\" />
-  </ItemGroup>
 </Project>

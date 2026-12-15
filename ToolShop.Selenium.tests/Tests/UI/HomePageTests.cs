@@ -59,8 +59,12 @@ public class HomePageTests
 	[Test]
 	public void ClickSignIn_FromHomePage()
 	{
+		var driver = _driver ?? throw new InvalidOperationException("WebDriver was not initialized in SetUp");
 		_homepage.OpenAppUrl();
 		_homepage.ClickSignIn();
+		Assert.That(() => driver.Url, Does.Contain("/auth/login").After(10_000, 200));
+		var loginPage = new LoginPage(driver);
+		Assert.That(() => loginPage.AreLoginControlsVisible(), Is.True.After(10_000,200), "Email, Password, and Login button should be Visible!"); 
 	}
 
 	[Test]
@@ -83,7 +87,6 @@ public class HomePageTests
 		string body = await response.Content.ReadAsStringAsync();
 		using var json = JsonDocument.Parse(body);
 		var apiProductNames = json.RootElement.GetProperty("data").EnumerateArray().Select(x => x.GetProperty("name").GetString()).ToArray();
-
         Assert.That(uiProductNames, Is.EqualTo(apiProductNames), "Product names from UI and API should match.");
     }
 }

@@ -12,8 +12,8 @@ namespace ToolShop.Selenium.tests.Pages
     public class HomePage
     {
         private readonly IWebDriver _driver;
-        private readonly static By searchInput = By.CssSelector("[data-test='search-query']");
-        private readonly static By searchButton = By.CssSelector("[data-test='search-submit']");
+        private static readonly By searchInput = By.CssSelector("[data-test='search-query']");
+        private static readonly By searchButton = By.CssSelector("[data-test='search-submit']");
         private static readonly By searchResultcards = By.CssSelector("div>a[data-test^='product-']");
         private static readonly By searchResultCount = By.CssSelector("[data-test='search-result-count']");
 
