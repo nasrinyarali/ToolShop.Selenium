@@ -1,9 +1,4 @@
 ﻿using OpenQA.Selenium;
-using OpenQA.Selenium.Support.UI;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using ToolShop.Selenium.tests.Config;
 using ToolShop.Selenium.tests.Utilities;
 

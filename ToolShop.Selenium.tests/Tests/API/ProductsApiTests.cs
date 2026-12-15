@@ -18,6 +18,9 @@ namespace ToolShop.Selenium.tests.Tests.API
         }
 
         [Test]
+        [Category("Smoke")]
+        [Category("Regression")]
+        [Category("API")]
         public async Task Getproducts_ReturnsOkAndNonEmpltyList()
         {
             string productsApiUrl = $"{TestSettings.ApiUrl.TrimEnd('/')}/products";

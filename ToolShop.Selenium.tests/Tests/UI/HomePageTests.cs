@@ -1,6 +1,5 @@
 ﻿
 using ToolShop.Selenium.tests.Pages;
-using OpenQA.Selenium.Chrome;
 using System.Text;
 using System.Text.Json;
 using ToolShop.Selenium.tests.Config;
@@ -19,7 +18,9 @@ public class HomePageTests : BaseTest
     }
 
 	[Test]
-	public void HomePage_TitleContainToolshop()
+	[Category("Smoke")]
+    [Category("Regression")]
+    public void HomePage_TitleContainToolshop()
 	{
         _homepage.OpenAppUrl();
 		string actualTitle = _homepage.GetTitle();
@@ -28,7 +29,9 @@ public class HomePageTests : BaseTest
 
 	[TestCase("Hammer")]
 	[TestCase("Pliers")]
-	public void SearchForProduct_ShowsMatchingProducts(string searchItem)
+    [Category("Smoke")]
+    [Category("Regression")]
+    public void SearchForProduct_ShowsMatchingProducts(string searchItem)
 	{
         _homepage.OpenAppUrl();
         _homepage.searchTools(searchItem);
@@ -37,7 +40,8 @@ public class HomePageTests : BaseTest
 	}
 
 	[Test]
-	public void SearchForUnknownProduct_ShowsZeroResult()
+    [Category("Regression")]
+    public void SearchForUnknownProduct_ShowsZeroResult()
 	{
 		const string searchItem = "zzzz-no";
 		_homepage.OpenAppUrl();
@@ -46,7 +50,9 @@ public class HomePageTests : BaseTest
     }
 
 	[Test]
-	public void ClickSignIn_FromHomePage()
+    [Category("Smoke")]
+    [Category("Regression")]
+    public void ClickSignIn_FromHomePage()
 	{
 		var driver = _driver ?? throw new InvalidOperationException("WebDriver was not initialized in SetUp");
 		_homepage.OpenAppUrl();
@@ -57,7 +63,8 @@ public class HomePageTests : BaseTest
 	}
 
 	[Test]
-	public async Task HomePage_ProductNamesMatchApi()
+    [Category("Regression")]
+    public async Task HomePage_ProductNamesMatchApi()
 	{
 		_homepage.OpenAppUrl();
 		string[] uiProductNames  = _homepage.GetProductName();

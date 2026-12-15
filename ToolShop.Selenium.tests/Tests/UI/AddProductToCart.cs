@@ -20,6 +20,8 @@ namespace ToolShop.Selenium.tests.Tests.UI
 
 
         [Test]
+        [Category("Smoke")]
+        [Category("Regression")]
         public void AddProductToCartTest()
         {
             _homepage.OpenAppUrl();

@@ -1,21 +1,12 @@
-﻿using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Support.UI;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using ToolShop.Selenium.tests.Config;
-using ToolShop.Selenium.tests.Pages;
+﻿using ToolShop.Selenium.tests.Pages;
 using ToolShop.Selenium.tests.TestData;
-using ToolShop.Selenium.tests.Utilities;
 using ToolShop.Selenium.tests.Tests.Base;
 
 namespace ToolShop.Selenium.tests.Tests.UI;
  public class LogInTest: BaseTest
    {
     private LoginPage _loginPage = null!;
-    private HomePage _homepage = null;
+    private HomePage _homepage = null!;
 
     [SetUp]
     public void LoginSetUp()
@@ -24,12 +15,12 @@ namespace ToolShop.Selenium.tests.Tests.UI;
         _homepage = new HomePage(_driver);
     }
 
-    [TestCase(DemoCredentials.Email, DemoCredentials.Password, true)]
-    [TestCase($"{DemoCredentials.Email}1", DemoCredentials.Password, false)]
-    [TestCase(DemoCredentials.Email, "",false)]
-    [TestCase("", DemoCredentials.Password, false)]
-    [TestCase("", "", false)]
-    [TestCase(null, null, false)]
+    [TestCase(DemoCredentials.Email, DemoCredentials.Password, true, Category = "PendingValidation")]
+    [TestCase($"{DemoCredentials.Email}1", DemoCredentials.Password, false, Category = "Regression")]
+    [TestCase(DemoCredentials.Email, "",false, Category = "Regression")]
+    [TestCase("", DemoCredentials.Password, false, Category = "Regression")]
+    [TestCase("", "", false, Category = "Regression")]
+    [TestCase(null, null, false, Category = "Regression")]
     public void VerifyLogInButton(string? email, string? password, bool expectedLoginSuccess)
     {
      var driver = _driver ?? throw new InvalidOperationException("WebDriver was not initialized in SetUp");
