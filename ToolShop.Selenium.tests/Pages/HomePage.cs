@@ -9,9 +9,8 @@ using ToolShop.Selenium.tests.Utilities;
 
 namespace ToolShop.Selenium.tests.Pages
 {
-    public class HomePage
+    public class HomePage : BasePage
     {
-        private readonly IWebDriver _driver;
         private static readonly By searchInput = By.CssSelector("[data-test='search-query']");
         private static readonly By searchButton = By.CssSelector("[data-test='search-submit']");
         private static readonly By searchResultcards = By.CssSelector("div>a[data-test^='product-']");
@@ -23,9 +22,8 @@ namespace ToolShop.Selenium.tests.Pages
         private static readonly By productName = By.CssSelector("[data-test='product-name']");
 
 
-        public HomePage(IWebDriver driver)
+        public HomePage(IWebDriver driver) : base(driver)
         {
-            this._driver = driver;
         }
 
         public void OpenAppUrl()
