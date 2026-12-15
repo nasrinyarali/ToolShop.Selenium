@@ -2,7 +2,7 @@
 using OpenQA.Selenium.Chrome;
 using NUnit.Framework.Interfaces;
 using ToolShop.Selenium.tests.Utilities;
-
+using ToolShop.Selenium.tests.Config;
 namespace ToolShop.Selenium.tests.Tests.Base
 {
     public abstract class BaseTest
@@ -12,8 +12,16 @@ namespace ToolShop.Selenium.tests.Tests.Base
         [SetUp]
         public void SetUp()
         {
-            _driver = new ChromeDriver();
-            _driver.Manage().Window.Maximize();
+            _driver = DriverFactory.CreateDriver(TestSettings.Browser, TestSettings.Headless);
+
+            if (TestSettings.Headless)
+            {
+                _driver.Manage().Window.Size = new System.Drawing.Size(1920, 1080);
+            }
+            else
+            {
+                _driver.Manage().Window.Maximize();
+            }
         }
 
         [TearDown]

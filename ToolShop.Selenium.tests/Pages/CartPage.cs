@@ -7,19 +7,16 @@ using ToolShop.Selenium.tests.Utilities;
 
 namespace ToolShop.Selenium.tests.Pages
 {
-    public class CartPage
+    public class CartPage : BasePage
     {
-        private readonly IWebDriver _driver;
         private static readonly By productTitle = By.CssSelector("[data-test='product-title']");
-    public CartPage(IWebDriver driver)
+    public CartPage(IWebDriver driver) : base(driver)
         {
-            this._driver = driver;
         }
 
         public string GetProductTitle()
         {
-            var wait = WaitHelper.Create(_driver);
-            return wait.Until(driver =>
+            return _wait.Until(driver =>
             {
                 var titleElement = driver.FindElement(productTitle);
                 var name = titleElement.Text.Trim();

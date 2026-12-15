@@ -39,11 +39,8 @@ namespace ToolShop.Selenium.tests.Pages
 
         public void searchTools(string toolsName)
         {
-            var wait = WaitHelper.Create(_driver);
-            var input = wait.Until(driver => driver.FindElement(searchInput));
-            input.Clear();
-            input.SendKeys(toolsName);
-            _driver.FindElement(searchButton).Click();
+            EnterText(searchInput, toolsName);
+            Click(searchButton);
         }
 
         public string[] GetSearchResult(string expectedSearchItem)
@@ -57,15 +54,12 @@ namespace ToolShop.Selenium.tests.Pages
                 var texts = cards.Select(card => card.Text.Trim()).ToArray();
 
                 return texts.Any(text =>
-                    text.Contains(expectedSearchItem, StringComparison.OrdinalIgnoreCase))
-                    ? texts
-                    : null;
+                    text.Contains(expectedSearchItem, StringComparison.OrdinalIgnoreCase)) ? texts : null;
             })!;
         }
 
         public string ReadSearchResultMessage()
         {
-            var wait = WaitHelper.Create(_driver);
             var message = _driver.FindElements(searchResultCount);
             return message.Count == 0 ? string.Empty : message[0].Text.Trim();
         }
@@ -73,35 +67,27 @@ namespace ToolShop.Selenium.tests.Pages
 
         public void ClickSignIn()
         {
-            var wait = WaitHelper.Create(_driver);
-            var link = wait.Until(driver =>
-            {
-                var element = driver.FindElement(signInlink);
-                return element.Displayed && element.Enabled ? element : null;
-            })!;
-            link.Click();
+            Click(signInlink);
         }
 
         public string[] GetProductName()
         {
-            var wait = WaitHelper.Create(_driver);
-            var elements = wait.Until(driver =>
+            var elements = _wait.Until(driver =>
             {
                 var matches = driver.FindElements(productName);
                 return matches.Count > 0 ? matches : null;
             });
-
             return elements.Select(element => element.Text.Trim()).ToArray();
         }
 
     public void openProductDetails(string name)
         {
-            var wait = WaitHelper.Create(_driver);
-            var productLink = wait.Until(driver =>
+            var productLink = _wait.Until(driver =>
             {
                 return driver.FindElements(productName).FirstOrDefault(element => element.Displayed && element.Text.Trim() == name);
             });
-                productLink!.Click();
+
+            productLink!.Click();
         }
     }
 }

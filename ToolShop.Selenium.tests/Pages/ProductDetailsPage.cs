@@ -7,28 +7,22 @@ using ToolShop.Selenium.tests.Utilities;
 
 namespace ToolShop.Selenium.tests.Pages
 {
-    public class ProductDetailsPage
+    public class ProductDetailsPage : BasePage
     {
-        private readonly IWebDriver _driver;
         private static readonly By addToCartButton = By.CssSelector("[data-test='add-to-cart']");
         private static readonly By productName = By.CssSelector("[data-test='product-name']");
         private static readonly By cartLink = By.CssSelector("[data-test='nav-cart']");
 
-        public ProductDetailsPage(IWebDriver driver)
+        public ProductDetailsPage(IWebDriver driver): base(driver)
         {
-            this._driver = driver;
         }
         public void AddToCart()
         {
-            var wait = WaitHelper.Create(_driver);
-            var button = wait.Until(driver => driver.FindElement(addToCartButton));
-            button!.Click();
+           Click(addToCartButton);
         }
         public string GetProductName()
         {
-            var wait = WaitHelper.Create(_driver);
-            var nameElement = wait.Until(driver => driver.FindElement(productName));
-            return nameElement.Text.Trim();
+            return GetText(productName);
         }
 
         public void openCart()
