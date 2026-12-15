@@ -4,44 +4,20 @@ using OpenQA.Selenium.Chrome;
 using System.Runtime.CompilerServices;
 using ToolShop.Selenium.tests.Pages;
 using ToolShop.Selenium.tests.Utilities;
-
+using ToolShop.Selenium.tests.Tests.Base;
 
 namespace ToolShop.Selenium.tests.Tests.UI
 {
-    public class AddProductToCart
+    public class AddProductToCart : BaseTest
     {
-        private ChromeDriver? _driver;
         private HomePage _homepage = null!;
         
         [SetUp]
-        public void SetUp()
+        public void ProductSetUp()
         {
-            _driver = new ChromeDriver();
-            _driver.Manage().Window.Maximize();
             _homepage = new HomePage(_driver);
-
         }
 
-        [TearDown]
-        public void TearDown()
-        {
-            try
-            {
-                if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed && _driver is ITakesScreenshot browser)
-                {
-                    String path = ScreenshotHelper.save(browser, TestContext.CurrentContext.WorkDirectory);
-                    TestContext.AddTestAttachment(path, "Browser at the time of failure");
-                }
-            }
-            catch (Exception ex)
-            {
-                TestContext.Out.WriteLine($"Could not capture screenshot: {ex.Message}");
-            }
-            finally
-            {
-                _driver?.Dispose();
-            }
-        }
 
         [Test]
         public void AddProductToCartTest()

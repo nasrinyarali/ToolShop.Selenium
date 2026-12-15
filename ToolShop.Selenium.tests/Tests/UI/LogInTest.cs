@@ -9,36 +9,26 @@ using ToolShop.Selenium.tests.Config;
 using ToolShop.Selenium.tests.Pages;
 using ToolShop.Selenium.tests.TestData;
 using ToolShop.Selenium.tests.Utilities;
+using ToolShop.Selenium.tests.Tests.Base;
 
 namespace ToolShop.Selenium.tests.Tests.UI;
- public class LogInTest
+ public class LogInTest: BaseTest
    {
-    private ChromeDriver? _driver;
-
     private LoginPage _loginPage = null!;
     private HomePage _homepage = null;
 
     [SetUp]
-    public void SetUp()
+    public void LoginSetUp()
     {
-        _driver = new ChromeDriver();
-        _driver.Manage().Window.Maximize();
         _loginPage = new LoginPage(_driver);
         _homepage = new HomePage(_driver);
-
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _driver?.Dispose();
     }
 
     [TestCase(DemoCredentials.Email, DemoCredentials.Password, true)]
-    [TestCase($"{DemoCredentials.Email}1", DemoCredentials.Password, false)]
+    [TestCase($"{DemoCredentials.Email}", DemoCredentials.Password, false)]
     [TestCase(DemoCredentials.Email, "",false)]
     [TestCase("", DemoCredentials.Password, false)]
-    [TestCase("", "", false)]
+    [TestCase("   ", "", false)]
     [TestCase(null, null, false)]
     public void VerifyLogInButton(string? email, string? password, bool expectedLoginSuccess)
     {

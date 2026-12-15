@@ -4,30 +4,19 @@ using OpenQA.Selenium.Chrome;
 using System.Text;
 using System.Text.Json;
 using ToolShop.Selenium.tests.Config;
+using ToolShop.Selenium.tests.Tests.Base;
 
 namespace ToolShop.Selenium.tests.Tests.UI;
 
-public class HomePageTests
+public class HomePageTests : BaseTest
 {
-	private ChromeDriver? _driver ;
-
 	private HomePage _homepage = null!;
 
 	[SetUp]
-	public void SetUp()
+	public void HomePageSetUp()
 	{
-        _driver = new ChromeDriver();
-		_driver.Manage().Window.Maximize();
 		_homepage = new HomePage(_driver);
-
     }
-
-	[TearDown]
-	public void TearDown()
-	{
-		_driver?.Dispose();
-	}
-
 
 	[Test]
 	public void HomePage_TitleContainToolshop()
