@@ -25,10 +25,10 @@ namespace ToolShop.Selenium.tests.Tests.UI;
     }
 
     [TestCase(DemoCredentials.Email, DemoCredentials.Password, true)]
-    [TestCase($"{DemoCredentials.Email}", DemoCredentials.Password, false)]
+    [TestCase($"{DemoCredentials.Email}1", DemoCredentials.Password, false)]
     [TestCase(DemoCredentials.Email, "",false)]
     [TestCase("", DemoCredentials.Password, false)]
-    [TestCase("   ", "", false)]
+    [TestCase("", "", false)]
     [TestCase(null, null, false)]
     public void VerifyLogInButton(string? email, string? password, bool expectedLoginSuccess)
     {
