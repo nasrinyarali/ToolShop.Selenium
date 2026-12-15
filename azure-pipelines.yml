@@ -23,7 +23,8 @@ steps:
      --results-directory "$(Agent.TempDirectory)/ToolShopTestResults"
    displayName: Run Selenium tests
    env:
-     HEADLESS: 'true'
+     HEADLESS: 'false'
+     BROWSER: 'chrome'
      
 
  - task: PublishTestResults@2
