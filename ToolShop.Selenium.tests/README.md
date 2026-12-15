@@ -1,67 +1,88 @@
-# ToolShop Selenium Test Automation
+ToolShop Selenium Test Automation Framework
 
-A C# test automation project for the [ToolShop demo application](https://practicesoftwaretesting.com/). It uses Selenium WebDriver for browser automation, NUnit for test execution and assertions, and `HttpClient` for API checks. Azure Pipelines runs the suite and publishes the results.
+A C# test automation framework for the ToolShop demo application, designed to demonstrate scalable, reusable, and maintainable UI and API testing with Azure DevOps CI/CD integration.
 
-## Test Coverage
+Technology Stack
 
-| Area | What the tests verify |
-| --- | --- |
-| Homepage | The page title contains `Toolshop`. |
-| Sign-in navigation | The sign-in link opens the sign-in page. |
-| Product search | Each search for `Hammer` or `Pliers` returns at least one matching product. A separate test verifies the message for a search with no results. |
-| Shopping cart | A product added from its details page appears in the cart. |
-| Products API | `GET /products` returns HTTP 200 and a non-empty product list. |
-| UI and API comparison | Product names, count, and order on the homepage match the API response for the same page and filters. |
+* C# / .NET 10
+* Selenium WebDriver
+* NUnit
+* HttpClient
+* Azure DevOps Pipelines & Test Plans
+* Git / GitHub
+* GitHub Copilot
 
-## Project Structure
+Framework Features
 
-| Path | Purpose |
-| --- | --- |
-| `ToolShop.Selenium.tests/Pages/` | Page objects that contain element locators and browser interactions. |
-| `ToolShop.Selenium.tests/Tests/UI/` | Selenium browser tests, including the homepage UI and API comparison. |
-| `ToolShop.Selenium.tests/Tests/API/` | API tests that run without opening a browser. |
-| `ToolShop.Selenium.tests/Config/` | Shared test settings, including base URLs and the explicit wait timeout. |
-| `ToolShop.Selenium.tests/Utilities/` | Shared helpers for explicit waits and failure screenshots. |
-| `ToolShop.Selenium.tests/TestData/` | Reserved for future file-based test data. Current search inputs are defined in NUnit test cases. |
-| `azure-pipelines.yml` | Azure Pipelines configuration for building the project and running the tests. |
+* Page Object Model (POM)
+* BasePage and BaseTest for reusable functionality
+* DriverFactory with Chrome, Firefox, and Edge support
+* Configurable browser and headless execution
+* Centralized configuration and environment variables
+* Explicit waits and reusable utilities
+* Data-driven testing using NUnit TestCase
+* Smoke, Regression, and API test categories
+* Automatic screenshot capture on UI test failures
+* CI/CD integration and automated test reporting
 
-## Test Design
+Project Structure
 
-- **Page Object Model:** Page objects handle browser interactions. Test methods define the scenarios and assertions.
-- **Parameterized tests:** `[TestCase("Hammer")]` and `[TestCase("Pliers")]` run the same search test with different inputs. NUnit reports each input as a separate result.
-- **Explicit waits:** `WaitHelper` uses the shared timeout in `TestSettings.cs`. Each page object specifies what to wait for, such as product titles appearing before the test reads them.
+Folder Purpose
+Pages Page objects, locators, and reusable actions
+Tests/Base Browser setup, teardown, and failure handling
+Tests/UI UI automation tests
+Tests/API API automation tests
+Config Centralized test configuration
+Utilities DriverFactory, wait and screenshot helpers
+TestData Shared test data
 
-## Run Locally
+Test Coverage
 
-**Prerequisites:** .NET 10 SDK and Google Chrome.
+* Homepage validation
+* Sign-in navigation
+* Positive and negative product search
+* Login validation with multiple data sets
+* Add-to-cart functionality
+* API response validation
+* UI and API data consistency
 
-From the repository root, run in PowerShell:
+Run Tests Locally
 
-```powershell
+Prerequisites: .NET 10 SDK and Google Chrome.
+
+Run all tests:
+
 dotnet test
-```
 
-You can also open `ToolShop.Selenium.slnx` in Visual Studio and select **Run All** in Test Explorer.
+Run smoke tests:
 
-`Config/TestSettings.cs` uses the public ToolShop URLs by default. To target different endpoints, set `TOOLSHOP_BASE_URL` for the browser and `TOOLSHOP_API_URL` for API requests. Set both in the same PowerShell session before running the tests. The example below explicitly sets the public demo URLs; replace them with your target URLs as needed.
+dotnet test --filter "TestCategory=Smoke"
 
-```powershell
-$env:TOOLSHOP_BASE_URL = "https://practicesoftwaretesting.com/"
-$env:TOOLSHOP_API_URL = "https://api.practicesoftwaretesting.com/"
-dotnet test
-```
+Run regression tests:
 
-## Azure DevOps
+dotnet test --filter "TestCategory=Regression"
 
-- **Azure Pipelines** builds the project from GitHub, runs the NUnit suite, and publishes the results in the **Tests** tab of the pipeline run.
-- **Azure Test Plans** tracks regression scenarios in the `ToolShop_Regression` suite and links them to automated tests. For example, **Add Product to Cart** is associated with `AddProductToCartTest`.
+Run standalone API tests:
 
-## Failure Screenshots
+dotnet test --filter "TestCategory=API"
 
-If the add-to-cart test fails, its NUnit teardown calls `ScreenshotHelper` before closing the browser. The helper saves a timestamped image in the `Screenshots` folder under the test working directory. The teardown attaches the image to the test result so it can be reviewed in Azure DevOps.
+Configuration
 
-In one CI run, Selenium reported an intercepted click on the cart link. The screenshot showed a success notification still visible near the link, which suggested it might have blocked the click. I used an explicit wait to retry the intercepted click and reran the suite to check the fix.
+The framework supports environment variables for flexible execution without code changes.
 
-## Development Workflow
+Variable Purpose
+BROWSER Browser selection
+HEADLESS Headless or headed execution
+TOOLSHOP_BASE_URL Application URL
+TOOLSHOP_API_URL API URL
 
-I used Git for version control and GitHub to host the source. I used GitHub Copilot Chat in Visual Studio to investigate test failures and explore changes, then checked the proposed changes by running the tests.
+Azure DevOps Integration
+
+* Automated test execution through YAML pipelines
+* Build and release pipeline integration
+* Test result publishing and reporting
+* Failure screenshots attached to test results
+* Build artifact publishing
+* Azure Test Plans and automated test case association
+* On-demand test execution through Test Plans
+
